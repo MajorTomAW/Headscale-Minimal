@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# extract env (pro/dev) then drop it
+# extract env (prod/dev) then drop it
 env=$1
 shift
 
