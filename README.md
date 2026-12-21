@@ -13,9 +13,9 @@ Smol self-hosted vpn with [Headscale](https://headscale.net/)
 
 ## Get Started
 #### Testing (dev)
-Keep ``config/dev`` immutable and use it for testing only.
+Keep [/config/dev](config/dev) immutable and use it for testing only.
 To run and verify the containers, start ``setup_dev.sh`` which hosts headscale local only.
 
 #### Production
-Go into ``config/prod`` and configure the ``Caddyfile`` and both headplane and headscale ``config.yaml`` to your needs.
+Go into [/config/prod](config/prod) and configure the ``Caddyfile`` and both headplane and headscale ``config.yaml`` to your needs.
 Run ``setup_prod.sh`` to start the containers
