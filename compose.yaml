@@ -1,0 +1,43 @@
+name: headscale-lab
+
+services:
+  headscale:
+    image: ghcr.io/juanfont/headscale:0.29.8
+    restart: unless-stopped
+
+    command: serve
+
+    volumes:
+      - ./headscale:/etc/headscale:ro
+      - ./data/headscale:/var/lib/headscale
+
+    read_only: true
+
+    tmpfs:
+      - /var/run/headscale
+      - /tmp
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+
+    depends_on:
+      - headscale
+
+    volumes:
+      - ./data/caddy:/data
+      - caddy_config:/config
+  
+  headplane:
+    image: ghcr.io/tale/headplane:0.8.2
+    restart: unless-stopped
+
+    depends_on:
+      - headscale
+
+    volumes:
+      - ./headplane/config.yaml:/etc/headplane/config.yaml:ro
+      - ./data/headplane:/var/lib/headplane
+
+volumes:
+  caddy_config:

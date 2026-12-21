@@ -1,0 +1,20 @@
+services:
+  headscale:
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  caddy:
+    ports:
+      - "127.0.0.1:443:443"
+
+    volumes:
+      - ./caddy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+
+    networks:
+      default:
+        aliases:
+          - vpn.test
+  
+  headplane:
+    ports:
+      - "127.0.0.1:3000:3000"
