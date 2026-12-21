@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-./setup.sh prod $@
+exec bash "$(dirname "$0")/setup.sh" prod "$@"
