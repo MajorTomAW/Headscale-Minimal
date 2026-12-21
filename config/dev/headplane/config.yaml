@@ -1,0 +1,18 @@
+server:
+  host: "0.0.0.0"
+  port: 3000
+  base_url: "http://localhost:3000"
+  cookie_secret: "bf79010ede09494fb1fda117f75d49ea"
+  cookie_secure: false
+
+  data_path: "/var/lib/headplane"
+
+headscale:
+  url: "http://headscale:8080"
+  public_url: "https://vpn.test"
+
+integration:
+  docker:
+    enabled: false
+  agent:
+    enabled: false

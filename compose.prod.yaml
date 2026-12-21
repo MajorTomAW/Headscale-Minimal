@@ -1,0 +1,37 @@
+name: headscale-prod
+
+services:
+  # Source:
+  # https://headscale.net/stable/setup/install/container/#configure-and-run-headscale
+  headscale:
+    restart: unless-stopped
+    
+    volumes:
+      - ./config/prod/headscale/config.yaml:/etc/headscale/config.yaml:ro
+      - ./data/prod/headscale:/var/lib/headscale
+
+  # Source:
+  # https://hub.docker.com/_/caddy
+  caddy:
+    restart: unless-stopped
+    
+    ports:
+      - "80:80"
+      - "443:443"
+
+    # Quote: "Do not mount the Caddyfile directly at /etc/caddy/Caddyfile"
+    # Therefore we mount prod folder directly into caddy dirs
+    volumes:
+      - ./config/prod/caddy:/etc/caddy:ro
+      - ./data/prod/caddy:/data
+      - ./data/prod/caddy-config:/config
+
+  # Source:
+  # https://headplane.net/install/docker
+  headplane:
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./config/prod/headplane/config.yaml:/etc/headplane/config.yaml:ro
+      - ./data/prod/headplane:/var/lib/headplane

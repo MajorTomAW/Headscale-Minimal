@@ -1,43 +1,44 @@
-name: headscale-lab
-
 services:
+  # Source:
+  # https://headscale.net/stable/setup/install/container/#configure-and-run-headscale
   headscale:
     image: ghcr.io/juanfont/headscale:0.29.8
-    restart: unless-stopped
-
     command: serve
-
-    volumes:
-      - ./headscale:/etc/headscale:ro
-      - ./data/headscale:/var/lib/headscale
-
     read_only: true
-
+    
     tmpfs:
       - /var/run/headscale
       - /tmp
 
+    healthcheck:
+      test: ["CMD", "headscale", "health"]
+      interval: 5m
+      timeout: 5s
+      retries: 3
+
+      # for startup we use smaller interval, so scripts can get a 
+      # reliable health check without waiting 5 minutes
+      start_period: 30s
+      start_interval: 2s
+    
+    volumes:
+      # shared stuff used by setup scripts later
+      - ./config/shared:/bootstrap:ro
+
+  # Source:
+  # https://hub.docker.com/_/caddy
   caddy:
     image: caddy:2
-    restart: unless-stopped
 
     depends_on:
-      - headscale
+      headscale:
+        condition: service_healthy
 
-    volumes:
-      - ./data/caddy:/data
-      - caddy_config:/config
-  
+  # Source:
+  # https://headplane.net/install/docker
   headplane:
     image: ghcr.io/tale/headplane:0.8.2
-    restart: unless-stopped
-
+    
     depends_on:
-      - headscale
-
-    volumes:
-      - ./headplane/config.yaml:/etc/headplane/config.yaml:ro
-      - ./data/headplane:/var/lib/headplane
-
-volumes:
-  caddy_config:
+      headscale:
+        condition: service_healthy

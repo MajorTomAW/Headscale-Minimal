@@ -1,5 +1,14 @@
 /data/
+/backups/
 /.env
-/headplane/config.yaml
+/.env.*
+
+/headplane/config.*
+
+/secrets/
 /certificates/
+
 *.key
+
+# testing stuff
+/test/

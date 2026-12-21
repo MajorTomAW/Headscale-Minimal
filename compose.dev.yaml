@@ -1,14 +1,21 @@
+name: headscale-dev
+
 services:
   headscale:
-    ports:
-      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./config/dev/headscale/config.yaml:/etc/headscale/config.yaml:ro
+      - ./data/dev/headscale:/var/lib/headscale
 
   caddy:
     ports:
       - "127.0.0.1:443:443"
 
+    # Quote: "Do not mount the Caddyfile directly at /etc/caddy/Caddyfile"
+    # Therefore we mount dev folder directly into caddy dirs
     volumes:
-      - ./caddy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+      - ./config/dev/caddy:/etc/caddy:ro
+      - ./data/dev/caddy:/data
+      - ./data/dev/caddy-config:/config
 
     networks:
       default:
@@ -18,3 +25,7 @@ services:
   headplane:
     ports:
       - "127.0.0.1:3000:3000"
+
+    volumes:
+      - ./config/dev/headplane/config.yaml:/etc/headplane/config.yaml:ro
+      - ./data/dev/headplane:/var/lib/headplane

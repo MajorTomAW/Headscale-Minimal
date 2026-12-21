@@ -1,0 +1,16 @@
+{
+    "groups": {
+        "group:admin": [
+            "admin@"
+        ],
+        "group:everyone": [
+            "everyone@"
+        ]
+    },
+    "tagOwners": {
+
+    },
+    "grants": [
+
+    ]
+}
