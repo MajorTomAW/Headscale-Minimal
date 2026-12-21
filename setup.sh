@@ -24,9 +24,13 @@ fi
 # actually start headscale
 compose up -d --wait --wait-timeout 60 headscale
 
+echo "Headscale is healthy, applying initial acl's..."
+
 # apply initial policy file
 compose exec -T headscale headscale policy set \
     --file /bootstrap/initial.hujson
+
+echo "Starting the remaining containers..."
 
 # start the remaining containers
 compose up -d
