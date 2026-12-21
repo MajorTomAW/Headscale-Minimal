@@ -12,12 +12,10 @@ Smol self-hosted vpn with [Headscale](https://headscale.net/)
 - Domain and public HTTPS endpoint
 
 ## Get Started
-### Development
-Start
-```ps
-docker compose -f compose.yaml -f compose.dev.yaml up -d
-```
-Stop
-```ps
-docker compose -f compose.yaml -f compose.dev.yaml down
-```
+#### Testing (dev)
+Keep ``config/dev`` immutable and use it for testing only.
+To run and verify the containers, start ``setup_dev.sh`` which hosts headscale local only.
+
+#### Production
+Go into ``config/prod`` and configure the ``Caddyfile`` and both headplane and headscale ``config.yaml`` to your needs.
+Run ``setup_prod.sh`` to start the containers
