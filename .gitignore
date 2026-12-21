@@ -2,6 +2,7 @@
 /backups/
 /.env
 /.env.*
+!.env.example
 
 /headplane/config.*
 

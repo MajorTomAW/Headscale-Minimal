@@ -1,0 +1,3 @@
+{$VPN_HOST} {
+    reverse_proxy headscale:8080
+}

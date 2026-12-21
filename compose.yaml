@@ -20,6 +20,11 @@ services:
       # reliable health check without waiting 5 minutes
       start_period: 30s
       start_interval: 2s
+
+    # passed from .env file
+    environment:
+      HEADSCALE_SERVER_URL: "https://${VPN_HOST:?VPN_HOST required}"
+      HEADSCALE_DNS_BASE_DOMAIN: "${MAGICDNS_DOMAIN:?MAGICDNS_DOMAIN required}"
     
     volumes:
       # shared stuff used by setup scripts later
@@ -30,6 +35,10 @@ services:
   caddy:
     image: caddy:2
 
+    # passed from .env file
+    environment:
+      VPN_HOST: "${VPN_HOST:?VPN_HOST required}"
+
     depends_on:
       headscale:
         condition: service_healthy
@@ -38,6 +47,18 @@ services:
   # https://headplane.net/install/docker
   headplane:
     image: ghcr.io/tale/headplane:0.8.2
+
+    healthcheck:
+      test: ["CMD", "/bin/hp_healthcheck"]
+      interval: 2m
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+    # passed from .env file
+    environment:
+      HEADPLANE_HEADSCALE__PUBLIC_URL: "https://${VPN_HOST:?VPN_HOST required}"
+      HEADPLANE_SERVER__COOKIE_SECRET: "${HEADPLANE_COOKIE_SECRET:?HEADPLANE_COOKIE_SECRET required}"
     
     depends_on:
       headscale:
