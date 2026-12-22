@@ -3,7 +3,8 @@
 Smol self-hosted dockerized vpn with [Headscale](https://headscale.net/), [Headplane](https://headplane.net/) and [Caddy](https://caddyserver.com/).
 
 > [!NOTE]
-> Live Prod isn't fully tested yet until im back from christmas vacation :)
+> Live Prod isn't fully tested yet until im back from christmas vacation :)  
+> This is sort-of my personal learning project, therefore this repo is subject to change
 
 ## Requirements
 
