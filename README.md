@@ -24,7 +24,7 @@ Copy [.env.example](.env.example) to ``.env.prod``, set ``DOMAIN`` to your publi
 
 Point public DNS at the server running Caddy. Allow TCP 80 and 443 and forward these ports if the server is running behind a router.
 
-For the first setup, run ``setup_prod.sh``
+For the first setup, run [setup_prod.sh](setup_prod.sh)
 
 Opening ``/health`` on the configured hostname in ``VPN_HOST`` (e.g. <https://vpn.example.com/health>) should return 200.
 
@@ -40,7 +40,7 @@ You should now be ready to enroll devices on the [headplane admin panel](http://
 
 
 
-Use ``bash ./start_prod.sh`` for later starts.
+Use [start_prod.sh](start_prod.sh) for later starts.
 
 ### Testing (dev)
 
@@ -53,11 +53,11 @@ MAGICDNS_COMAIN=dev.test
 HEADPLANE_COOKIE_SECRET=<random hex 16>
 ```
 
-For the first setup, run ``setup_dev.sh`` (for dev testing)
+For the first setup, run [setup_dev.sh](setup_dev.sh) (for dev testing)
 
 Once complete, headplane should be available at <http://localhost:3000/admin>.
 
-Use ``bash ./start_dev.sh`` for later starts.
+Use [start_dev.sh](start_dev.sh) for later starts.
 
 ## Issues I encountered using WSL
 
