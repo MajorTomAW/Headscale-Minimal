@@ -29,9 +29,12 @@ cd "$(dirname "$0")"
 compose config -q
 
 # check if containers are already running
+# and make sure we don't accidentally override policy
+db_path="data/$env/headscale/db.sqlite"
 running_containers=$(compose ps --status running -q)
-if [ -n "$running_containers" ]; then
-    echo "Container already running, aborting..."
+
+if [[ -e "$db_path" || -L "$db_path" || -n "$running_containers" ]]; then
+    echo "It appears you already ran setup before. Use start.sh or make sure to clean everything up before running setup again"
     exit 1
 fi
 
@@ -47,6 +50,7 @@ compose exec -T headscale headscale policy set \
 echo "Starting the remaining containers..."
 
 # start the remaining containers
-compose up -d
+compose exec -T headscale headscale policy get >/dev/null
+compose up -d --wait --wait-timeout 60
 
 echo "Headscale setup completed for $env. Good job !!"
